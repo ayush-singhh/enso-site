@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ensō Meditation Timer</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Five quiet minutes, back to the present. A meditation timer for iPhone with no guiding voice. Every sit plants a tree.">
 <meta name="theme-color" content="#EFF1E6">
 <meta name="apple-itunes-app" content="app-id=6796063642">
@@ -97,7 +96,7 @@ h1 { font-size: clamp(2.15rem, 9.6vw, 2.9rem); line-height: 1.06; margin-top: 30
 
 /* ---------- Sections ---------- */
 section { padding-block: 64px; }
-.eyebrow { font-size: .76rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--sage); margin: 0 0 10px; }
+.eyebrow { font-size: .76rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #58714D; margin: 0 0 10px; /* sage, darkened for AA */ }
 h2 { font-size: clamp(1.75rem, 7.4vw, 2.2rem); line-height: 1.12; }
 .sub { color: var(--muted); margin: 12px 0 0; }
 
@@ -133,7 +132,7 @@ h2 { font-size: clamp(1.75rem, 7.4vw, 2.2rem); line-height: 1.12; }
   background: #E4E2E1; border-radius: 999px;
 }
 .tabs button {
-  appearance: none; border: 0; background: transparent; color: var(--muted);
+  appearance: none; border: 0; background: transparent; color: #58655B; /* AA on the tab track */
   font: 500 .95rem/1 var(--text); min-height: 40px; padding: 0 16px; border-radius: 999px; cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -201,7 +200,7 @@ footer a:hover { text-decoration: underline; }
       <p class="cta-note js-store-note">For iPhone</p>
     </div>
   </div>
-  <img class="hero-art" src="img/hero.webp" width="828" height="1449" alt="A painted Japanese valley: a meadow full of young cedar trees, a waterfall, a red bridge and stone lanterns in the mist." fetchpriority="high">
+  <img class="hero-art" src="img/hero.webp" width="828" height="1448" alt="A painted Japanese valley: a meadow full of young cedar trees, a waterfall, a red bridge and stone lanterns in the mist." fetchpriority="high">
 </header>
 
 <main>
@@ -233,9 +232,9 @@ footer a:hover { text-decoration: underline; }
       </div>
       <div class="tabs" role="tablist" aria-label="Show the forest after">
         <button role="tab" aria-selected="true" aria-controls="frame" id="t0">Day 1</button>
-        <button role="tab" aria-selected="false" aria-controls="frame" id="t1">Week</button>
-        <button role="tab" aria-selected="false" aria-controls="frame" id="t2">Month</button>
-        <button role="tab" aria-selected="false" aria-controls="frame" id="t3">Year</button>
+        <button role="tab" aria-selected="false" aria-controls="frame" id="t1" tabindex="-1">Week</button>
+        <button role="tab" aria-selected="false" aria-controls="frame" id="t2" tabindex="-1">Month</button>
+        <button role="tab" aria-selected="false" aria-controls="frame" id="t3" tabindex="-1">Year</button>
       </div>
       <p class="caption" id="caption" aria-live="polite">One sit, one tree.</p>
     </div>
@@ -363,11 +362,23 @@ footer a:hover { text-decoration: underline; }
   function show(i) {
     current = i;
     imgs.forEach(function (im, k) { im.classList.toggle("on", k === i); });
-    tabs.forEach(function (t, k) { t.setAttribute("aria-selected", k === i ? "true" : "false"); });
+    tabs.forEach(function (t, k) {
+      t.setAttribute("aria-selected", k === i ? "true" : "false");
+      t.tabIndex = k === i ? 0 : -1;
+    });
     caption.textContent = captions[i];
   }
   tabs.forEach(function (t, i) {
     t.addEventListener("click", function () { stop(); show(i); });
+    t.addEventListener("keydown", function (e) {
+      var n = tabs.length, to = -1;
+      if (e.key === "ArrowRight") to = (i + 1) % n;
+      else if (e.key === "ArrowLeft") to = (i + n - 1) % n;
+      else if (e.key === "Home") to = 0;
+      else if (e.key === "End") to = n - 1;
+      if (to < 0) return;
+      e.preventDefault(); stop(); show(to); tabs[to].focus();
+    });
   });
   function stop() { if (timer) { clearInterval(timer); timer = null; } }
 

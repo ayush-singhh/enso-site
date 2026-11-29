@@ -6,8 +6,9 @@
   --surface: #F7F8EF;
   --ink: #2F3A2E;
   --ink-strong: #021C10;
-  --muted: #6C7A70;
-  --accent: #6B8560;
+  /* Text colours are the app's muted/accent tones, darkened to pass WCAG AA (4.5:1) on --bg. */
+  --muted: #5F6D63;
+  --accent: #58714D;
   --rule: #D8DED4;
 }
 

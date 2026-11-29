@@ -6,6 +6,12 @@
 <title>Get Ensō</title>
 <meta name="description" content="Download Ensō, the meditation timer with no guiding voice. On iPhone now, Android very soon.">
 <meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Get Ensō">
+<meta property="og:description" content="A meditation timer with no guiding voice. On iPhone now, Android very soon.">
+<meta property="og:image" content="https://windchimesapp.com/enso/img/og.jpg">
+<meta property="og:url" content="https://windchimesapp.com/enso/download">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#EFF1E6">
 <link rel="icon" type="image/png" sizes="32x32" href="/enso/img/icon-32.png">
 <link rel="apple-touch-icon" href="/enso/img/icon-180.png">
@@ -35,7 +41,7 @@ a { color: inherit; }
 :focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; border-radius: 6px; }
 main { width: 100%; max-width: 26rem; text-align: center; }
 .icon { width: 88px; height: 88px; border-radius: 22px; margin: 0 auto; box-shadow: 0 6px 20px rgba(2,28,16,.2); }
-.eyebrow { font-size: .76rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--sage); margin: 28px 0 10px; }
+.eyebrow { font-size: .76rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #58714D; margin: 28px 0 10px; }
 h1 { font: 600 clamp(1.9rem, 8vw, 2.4rem)/1.1 var(--display); letter-spacing: -.01em; margin: 0; text-wrap: balance; }
 p { color: var(--muted); margin: 14px auto 0; max-width: 22em; text-wrap: balance; }
 .btn {
@@ -66,6 +72,7 @@ p { color: var(--muted); margin: 14px auto 0; max-width: 22em; text-wrap: balanc
   var isAndroid = /Android/i.test(ua);
 
   window.__ensoPlatform = isIOS ? "ios" : isAndroid ? "android" : "other";
+  window.__ensoStore = appStore;
   if (isIOS) location.replace(appStore);
   else if (!isAndroid) location.replace("/enso" + location.search);
 })();
@@ -83,6 +90,13 @@ p { color: var(--muted); margin: 14px auto 0; max-width: 22em; text-wrap: balanc
     <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeubgwzyhcmUX3HkI9VnTxDyuLEY05QTIR1tpiXUVUJ6UV2dw/viewform" rel="noopener">Add your email</a>
   </div>
 
+  <!-- iPhone: the page redirects at once; this is the fallback if that is blocked -->
+  <div id="ios" hidden>
+    <p class="eyebrow">Opening the App Store</p>
+    <h1>Get Ensō for iPhone.</h1>
+    <a class="btn" id="ios-btn" href="https://apps.apple.com/app/id6796063642">Open the App Store</a>
+  </div>
+
   <!-- Shown only if scripts are off -->
   <noscript>
     <h1>Get Ensō</h1>
@@ -92,6 +106,10 @@ p { color: var(--muted); margin: 14px auto 0; max-width: 22em; text-wrap: balanc
 </main>
 <script>
 if (window.__ensoPlatform === "android") document.getElementById("android").hidden = false;
+if (window.__ensoPlatform === "ios") {
+  document.getElementById("ios").hidden = false;
+  document.getElementById("ios-btn").href = window.__ensoStore;
+}
 </script>
 </body>
 </html>
