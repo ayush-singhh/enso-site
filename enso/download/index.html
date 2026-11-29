@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Get Ensō</title>
+<meta name="description" content="Download Ensō, the meditation timer with no guiding voice. On iPhone now, Android very soon.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EFF1E6">
+<link rel="icon" type="image/png" sizes="32x32" href="/enso/img/icon-32.png">
+<link rel="apple-touch-icon" href="/enso/img/icon-180.png">
+<style>
+:root {
+  --mist: #EFF1E6;
+  --paper: #F7F8EF;
+  --ink: #2F3A2E;
+  --ink-deep: #021C10;
+  --muted: #637067;
+  --sage: #6B8560;
+  --line: rgba(74,101,73,0.15);
+  --display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --text: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; min-height: 100dvh;
+  background: var(--mist); color: var(--ink);
+  font: 17px/1.5 var(--text); -webkit-font-smoothing: antialiased;
+  display: grid; place-items: center;
+  padding: calc(env(safe-area-inset-top, 0px) + 24px) max(20px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 24px) max(20px, env(safe-area-inset-left, 0px));
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; border-radius: 6px; }
+main { width: 100%; max-width: 26rem; text-align: center; }
+.icon { width: 88px; height: 88px; border-radius: 22px; margin: 0 auto; box-shadow: 0 6px 20px rgba(2,28,16,.2); }
+.eyebrow { font-size: .76rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--sage); margin: 28px 0 10px; }
+h1 { font: 600 clamp(1.9rem, 8vw, 2.4rem)/1.1 var(--display); letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+p { color: var(--muted); margin: 14px auto 0; max-width: 22em; text-wrap: balance; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 56px; width: 100%; max-width: 20rem; padding: 0 26px; margin-top: 28px;
+  border-radius: 999px; background: var(--ink-deep); color: var(--paper);
+  font: 600 1.06rem/1 var(--text); text-decoration: none;
+  box-shadow: 0 6px 18px rgba(2,28,16,.22);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active { transform: scale(.97); }
+.alt { display: block; margin-top: 18px; font-size: .9rem; color: var(--muted); }
+[hidden] { display: none !important; }
+</style>
+<script>
+// Smart download link: iPhone/iPad go straight to the App Store.
+// Android sees the "coming soon" page below. Everyone else lands on /enso.
+(function () {
+  var APP_ID = "6796063642";
+  var PT = ""; // App Store Connect provider token, same as on /enso
+  var q = new URLSearchParams(location.search);
+  var campaign = (q.get("c") || "download").replace(/[^a-z0-9_-]/gi, "").slice(0, 40) || "download";
+  var appStore = "https://apps.apple.com/app/id" + APP_ID + (PT ? "?pt=" + PT + "&ct=" + campaign + "&mt=8" : "");
+
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+              (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1); // iPadOS reports as a Mac
+  var isAndroid = /Android/i.test(ua);
+
+  window.__ensoPlatform = isIOS ? "ios" : isAndroid ? "android" : "other";
+  if (isIOS) location.replace(appStore);
+  else if (!isAndroid) location.replace("/enso" + location.search);
+})();
+</script>
+</head>
+<body>
+<main>
+  <img class="icon" src="/enso/img/icon-180.png" width="88" height="88" alt="Ensō">
+
+  <!-- Android: not out yet -->
+  <div id="android" hidden>
+    <p class="eyebrow">Coming to Android</p>
+    <h1>Ensō isn't on Android yet. Very soon.</h1>
+    <p>Add your email and we'll let you know once, the day it's ready.</p>
+    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeubgwzyhcmUX3HkI9VnTxDyuLEY05QTIR1tpiXUVUJ6UV2dw/viewform" rel="noopener">Add your email</a>
+  </div>
+
+  <!-- Shown only if scripts are off -->
+  <noscript>
+    <h1>Get Ensō</h1>
+    <a class="btn" href="https://apps.apple.com/app/id6796063642">iPhone: App Store</a>
+    <a class="alt" href="https://docs.google.com/forms/d/e/1FAIpQLSeubgwzyhcmUX3HkI9VnTxDyuLEY05QTIR1tpiXUVUJ6UV2dw/viewform">Android: join the waitlist</a>
+  </noscript>
+</main>
+<script>
+if (window.__ensoPlatform === "android") document.getElementById("android").hidden = false;
+</script>
+</body>
+</html>
