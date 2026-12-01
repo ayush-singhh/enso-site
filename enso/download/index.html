@@ -56,6 +56,7 @@ p { color: var(--muted); margin: 14px auto 0; max-width: 22em; text-wrap: balanc
 .alt { display: block; margin-top: 18px; font-size: .9rem; color: var(--muted); }
 [hidden] { display: none !important; }
 </style>
+<script src="/analytics.js"></script>
 <script>
 // Smart download link: iPhone/iPad go straight to the App Store.
 // Android sees the "coming soon" page below. Everyone else lands on /enso.
@@ -73,8 +74,19 @@ p { color: var(--muted); margin: 14px auto 0; max-width: 22em; text-wrap: balanc
 
   window.__ensoPlatform = isIOS ? "ios" : isAndroid ? "android" : "other";
   window.__ensoStore = appStore;
-  if (isIOS) location.replace(appStore);
-  else if (!isAndroid) location.replace("/enso" + location.search);
+
+  // Log the visit (GA event name says which platform), then redirect once the event is sent.
+  // If analytics.js didn't load, redirect straight away.
+  var track = window.ensoTrack || function (n, p, done) { if (done) done(); };
+  if (isIOS) {
+    track("download_ios", { destination: "app_store", campaign: campaign },
+          function () { location.replace(appStore); });
+  } else if (isAndroid) {
+    track("download_android", { destination: "waitlist_page", campaign: campaign });
+  } else {
+    track("download_other", { destination: "enso_page", campaign: campaign },
+          function () { location.replace("/enso" + location.search); });
+  }
 })();
 </script>
 </head>
