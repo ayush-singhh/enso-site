@@ -177,10 +177,55 @@ footer a:hover { text-decoration: underline; }
   body { background: linear-gradient(var(--mist), #E3E8DB); }
   .hero { border-radius: 0 0 28px 28px; }
 }
+/* ---------- Motion (vanilla ports of motion-primitives) ----------
+   TextEffect "fade-in-blur" per word, InView reveals, AnimatedBackground
+   for the tabs, TransitionPanel for the caption. Kept slow and soft: this is
+   a meditation app. Hidden states only apply once JS has set .js on <html>,
+   so nothing is lost without JS. */
+@keyframes blur-in {
+  from { opacity: 0; filter: blur(8px); transform: translateY(8px); }
+  to   { opacity: 1; filter: none; transform: none; }
+}
+@keyframes settle { from { transform: scale(1.05); } to { transform: none; } }
+
+.words .w { display: inline-block; }
+.words.in .w {
+  animation: blur-in .8s cubic-bezier(.2,.7,.2,1) both;
+  animation-delay: calc(var(--i, 0) * 70ms + var(--d0, 0ms));
+}
+.js .words:not(.in) .w { opacity: 0; }
+.rise { animation: blur-in .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0ms); }
+.hero-art { animation: settle 2.8s cubic-bezier(.2,.7,.2,1) both; }
+
+.js [data-reveal] {
+  opacity: 0; transform: translateY(14px); filter: blur(6px);
+  transition: opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1), filter .8s ease;
+  transition-delay: var(--d, 0ms);
+}
+.js [data-reveal].in { opacity: 1; transform: none; filter: none; }
+
+/* Forest crossfade: the incoming painting settles in, not just fades. */
+.frame img { transform: scale(1.03); transition: opacity .7s ease, transform 1.4s cubic-bezier(.2,.7,.2,1); }
+.frame img.on { transform: none; }
+
+/* Tabs: one pill that slides to the selected tab. */
+.tabs { position: relative; }
+.tabs button { position: relative; z-index: 1; transition: color .3s ease; }
+.tabs-pill {
+  position: absolute; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 999px;
+  background: var(--paper); box-shadow: 0 1px 3px rgba(2,28,16,.12);
+}
+.tabs-pill.live { transition: transform .45s cubic-bezier(.3,.8,.3,1), width .45s cubic-bezier(.3,.8,.3,1); }
+.tabs.has-pill button[aria-selected="true"] { background: transparent; box-shadow: none; }
+
+.caption.swap { animation: blur-in .55s cubic-bezier(.2,.7,.2,1) both; }
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .js [data-reveal], .js .words .w { opacity: 1 !important; transform: none !important; filter: none !important; }
 }
 </style>
+<script>document.documentElement.classList.add("js");</script>
 <script async src="/analytics.js"></script>
 </head>
 <body>
@@ -191,9 +236,9 @@ footer a:hover { text-decoration: underline; }
       <img src="img/icon-96.png" width="40" height="40" alt="">
       <span>Ensō</span>
     </a>
-    <h1>Five quiet minutes. Back to the present.</h1>
-    <p class="lede">No guiding voice. Just the bell, silence, and you. Every sit plants a tree.</p>
-    <div class="cta">
+    <h1 class="words in"><span class="w" style="--i:0">Five</span> <span class="w" style="--i:1">quiet</span> <span class="w" style="--i:2">minutes.</span> <span class="w" style="--i:3">Back</span> <span class="w" style="--i:4">to</span> <span class="w" style="--i:5">the</span> <span class="w" style="--i:6">present.</span></h1>
+    <p class="lede rise" style="--d:420ms">No guiding voice. Just the bell, silence, and you. Every sit plants a tree.</p>
+    <div class="cta rise" style="--d:620ms">
       <a class="btn js-store" href="https://apps.apple.com/app/id6796063642">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1Zm-7 15a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Z"/></svg>
         <span class="js-store-label">Get it on the App Store</span>
@@ -207,14 +252,14 @@ footer a:hover { text-decoration: underline; }
 <main>
   <section aria-labelledby="how">
     <div class="wrap">
-      <p class="eyebrow">How a sit works</p>
-      <h2 id="how">Open it, pick a length, and sit.</h2>
+      <p class="eyebrow" data-reveal>How a sit works</p>
+      <h2 id="how" data-reveal style="--d:80ms">Open it, pick a length, and sit.</h2>
       <ol class="steps">
-        <li><div><b>Pick 5 or 11 minutes</b><span>Five counts as fully as eleven. A bus ride is long enough.</span></div></li>
-        <li><div><b>Lock your phone and sit</b><span>Locking the phone is part of the sit. Leave the app for something else and it won't count.</span></div></li>
-        <li><div><b>The bell rings, and a tree is planted</b><span>A wind chime ends the sit, even with the phone locked.</span></div></li>
+        <li data-reveal><div><b>Pick 5 or 11 minutes</b><span>Five counts as fully as eleven. A bus ride is long enough.</span></div></li>
+        <li data-reveal style="--d:120ms"><div><b>Lock your phone and sit</b><span>Locking the phone is part of the sit. Leave the app for something else and it won't count.</span></div></li>
+        <li data-reveal style="--d:240ms"><div><b>The bell rings, and a tree is planted</b><span>A wind chime ends the sit, even with the phone locked.</span></div></li>
       </ol>
-      <div class="phone">
+      <div class="phone" data-reveal>
         <img src="img/timer.webp" width="600" height="1005" loading="lazy" alt="The Ensō timer: a cedar tree inside a circle, the words Be present, and two buttons, 5 min and 11 min.">
       </div>
     </div>
@@ -222,10 +267,10 @@ footer a:hover { text-decoration: underline; }
 
   <section class="grow" aria-labelledby="grow">
     <div class="wrap">
-      <p class="eyebrow">Your forest</p>
-      <h2 id="grow">A practice, one sit at a time.</h2>
-      <p class="sub">Every sit plants a cedar in a painted valley. Look back and see what showing up looks like.</p>
-      <div class="frame" id="frame">
+      <p class="eyebrow" data-reveal>Your forest</p>
+      <h2 id="grow" data-reveal style="--d:80ms">A practice, one sit at a time.</h2>
+      <p class="sub" data-reveal style="--d:160ms">Every sit plants a cedar in a painted valley. Look back and see what showing up looks like.</p>
+      <div class="frame" id="frame" data-reveal>
         <img class="on" src="img/grow-1.webp" width="640" height="1081" alt="The valley on the first day, with one young cedar in the meadow.">
         <img src="img/grow-2.webp" width="640" height="1081" loading="lazy" alt="After a week, a handful of cedars stand in the meadow.">
         <img src="img/grow-3.webp" width="640" height="1081" loading="lazy" alt="After a month, the meadow holds dozens of cedars.">
@@ -243,13 +288,13 @@ footer a:hover { text-decoration: underline; }
 
   <section aria-labelledby="plain">
     <div class="wrap">
-      <p class="eyebrow">What it is</p>
-      <h2 id="plain">A timer, a bell, and a forest. Nothing to follow.</h2>
+      <p class="eyebrow" data-reveal>What it is</p>
+      <h2 id="plain" data-reveal style="--d:80ms">A timer, a bell, and a forest. Nothing to follow.</h2>
       <ul class="facts">
-        <li><b>No voice talking you through it</b><span>You sit in silence until the bell. Nothing to listen to, nothing to keep up with.</span></li>
-        <li><b>Eleven minutes, on purpose</b><span>A nod to kintsugi, the Japanese art of mending broken pottery with gold.</span></li>
-        <li><b>No account</b><span>Your sits are kept on your phone. There is nothing to sign up for.</span></li>
-        <li><b>Built for the long run</b><span>The change comes slowly, with practice. The app doesn't promise a new you in a week.</span></li>
+        <li data-reveal style="--d:0ms"><b>No voice talking you through it</b><span>You sit in silence until the bell. Nothing to listen to, nothing to keep up with.</span></li>
+        <li data-reveal style="--d:90ms"><b>Eleven minutes, on purpose</b><span>A nod to kintsugi, the Japanese art of mending broken pottery with gold.</span></li>
+        <li data-reveal style="--d:180ms"><b>No account</b><span>Your sits are kept on your phone. There is nothing to sign up for.</span></li>
+        <li data-reveal style="--d:270ms"><b>Built for the long run</b><span>The change comes slowly, with practice. The app doesn't promise a new you in a week.</span></li>
       </ul>
     </div>
   </section>
@@ -257,9 +302,9 @@ footer a:hover { text-decoration: underline; }
   <section class="close" aria-labelledby="start">
     <img class="close-art" src="img/mist.webp" width="990" height="558" loading="lazy" alt="">
     <div class="wrap">
-      <h2 id="start">Start with five minutes.</h2>
-      <p class="sub">The bell, the silence, and your first tree.</p>
-      <div class="cta" id="close-cta">
+      <h2 id="start" class="words"><span class="w" style="--i:0">Start</span> <span class="w" style="--i:1">with</span> <span class="w" style="--i:2">five</span> <span class="w" style="--i:3">minutes.</span></h2>
+      <p class="sub" data-reveal style="--d:360ms">The bell, the silence, and your first tree.</p>
+      <div class="cta" id="close-cta" data-reveal style="--d:480ms">
         <a class="btn js-store" href="https://apps.apple.com/app/id6796063642">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1Zm-7 15a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Z"/></svg>
           <span class="js-store-label">Get it on the App Store</span>
@@ -367,8 +412,29 @@ footer a:hover { text-decoration: underline; }
       t.setAttribute("aria-selected", k === i ? "true" : "false");
       t.tabIndex = k === i ? 0 : -1;
     });
-    caption.textContent = captions[i];
+    if (caption.textContent !== captions[i]) {
+      caption.textContent = captions[i];
+      caption.classList.remove("swap"); void caption.offsetWidth; caption.classList.add("swap");
+    }
+    placePill();
   }
+
+  // AnimatedBackground: one pill slides under the selected tab.
+  var tabList = document.querySelector(".tabs");
+  var pill = document.createElement("span");
+  pill.className = "tabs-pill"; pill.setAttribute("aria-hidden", "true");
+  tabList.insertBefore(pill, tabList.firstChild);
+  tabList.classList.add("has-pill");
+  function placePill() {
+    var t = tabs[current];
+    if (!t) return;
+    pill.style.width = t.offsetWidth + "px";
+    pill.style.transform = "translateX(" + t.offsetLeft + "px)";
+  }
+  placePill();
+  requestAnimationFrame(function () { pill.classList.add("live"); });
+  if ("ResizeObserver" in window) new ResizeObserver(placePill).observe(tabList);
+  else window.addEventListener("resize", placePill);
   tabs.forEach(function (t, i) {
     t.addEventListener("click", function () { stop(); show(i); });
     t.addEventListener("keydown", function (e) {
@@ -385,6 +451,20 @@ footer a:hover { text-decoration: underline; }
 
   // Plays through once on its own when it comes into view, then waits for taps.
   var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // InView: reveal sections and per-word headlines as they scroll in.
+  var reveal = document.querySelectorAll("[data-reveal], .words:not(.in)");
+  if (still || !("IntersectionObserver" in window)) {
+    reveal.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var ro = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("in"); ro.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    reveal.forEach(function (el) { ro.observe(el); });
+  }
   if (!still && "IntersectionObserver" in window) {
     var played = false;
     new IntersectionObserver(function (es, ob) {
