@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ensō — Privacy Policy</title>
-<meta name="description" content="Ensō's privacy policy. Your meditation data never leaves your device.">
+<meta name="description" content="Ensō's privacy policy. Learn about local session history, usage analytics, purchases, reminders and Apple Health.">
 <link rel="stylesheet" href="/styles.css">
 <script async src="/analytics.js"></script>
 </head>
@@ -14,81 +14,64 @@
   <a class="mark" href="/">ensō</a>
 
   <h1>Privacy Policy</h1>
-  <p class="stamp">Last updated: December 1, 2026</p>
+  <p class="stamp">Last updated: December 20, 2026</p>
 
-  <p>Ensō is a meditation app built to be private by default. This policy explains, in plain language, what data the app handles and what happens to it.</p>
+  <p>Your session history is stored on your phone. Usage analytics are on by default. You can turn them off in Menu → Your Data. We don’t sell your data, show ads or track you across other companies’ apps or websites.</p>
 
-  <h2>The short version</h2>
-  <ul>
-    <li>Your meditation data never leaves your device. There are no accounts, no cloud sync, and no backend server.</li>
-    <li>The only thing that leaves your device is anonymous usage analytics (which screens are opened, sessions started/completed) — along with your IP address and the approximate location our analytics provider derives from it, such as your city and country. You can turn all of it off in the menu at any time.</li>
-    <li>If you allow it, Ensō writes each completed session to Apple Health as Mindful Minutes. It only writes this — it never reads your health data.</li>
-    <li>We don't sell data, show ads, or track you across other apps or websites.</li>
-  </ul>
+  <h2>On your phone</h2>
+  <p>Ensō stores your sessions, preferences and optional display name on your phone. Your sessions determine your forest and streaks. There’s no Ensō account or sync between devices. Ensō doesn’t send your name to its analytics or purchase services.</p>
 
-  <h2>Data stored on your device only</h2>
-  <p>The app stores the following locally on your device, and nowhere else:</p>
-  <ul>
-    <li><strong>Meditation sessions</strong> — start time, duration, whether the session completed or was cancelled, and the tree it planted (SQLite database on your device).</li>
-    <li><strong>Preferences</strong> — sound, haptics, wind-ambience, and analytics settings; whether you've seen the onboarding screen (on-device key-value storage).</li>
-    <li><strong>Optional display name</strong> — if you choose to add a name on the menu page, it is stored only on your device, shown only to you there, and never transmitted anywhere. Leave it blank and nothing is stored.</li>
-  </ul>
-  <p>This data is never uploaded, synced, or shared. If you delete the app, it is gone. You can also erase it at any time without deleting the app via <strong>Menu → Your Data → Delete My Data</strong>, which permanently wipes every session and preference on the device.</p>
+  <h2>Usage analytics</h2>
+  <p>Analytics are on by default, starting when you first open Ensō. To help improve the app, PostHog receives a random user ID, app and device details, and events such as session lengths and outcomes, screens opened, and purchases or restores. The ID lets us see which events belong together.</p>
 
-  <h2>Anonymous usage analytics</h2>
-  <p>To understand which parts of the app are used and improve it, Ensō sends a small set of first-party product events (for example: "a session was started", "the forest view was opened") to PostHog, an analytics service acting on our behalf.</p>
-  <ul>
-    <li>Events are associated with a <strong>randomly generated anonymous identifier</strong>, not your name, email, phone number, or any account — the app never collects any of those.</li>
-    <li><strong>IP address and approximate location.</strong> Like any internet request, the events reach PostHog carrying your device's IP address. PostHog records it and uses it to estimate an approximate location — typically city, region and country. This is not GPS and the app never asks for location permission; it is an estimate from your network address, and it can be wrong. It is used only to understand roughly where Ensō is being used, and it is never combined with anything that identifies you. Turning analytics off in <strong>Menu → Your Data → Anonymous Analytics</strong> stops this along with everything else, because nothing is sent at all.</li>
-    <li>Analytics are <strong>on by default</strong> and can be turned off anytime in <strong>Menu → Your Data → Anonymous Analytics</strong>. When off, nothing is sent.</li>
-    <li>Analytics data is used only to improve Ensō. It is never sold, never used for advertising, and never used to track you across other companies' apps or websites.</li>
-    <li>If you're offline, events queue on your device and send when connectivity returns (or never, if you've opted out).</li>
-  </ul>
+  <p>Events can also include whether you entered a name (without the name itself), how you heard about Ensō, notification permission, milestones, plan choices, trial and renewal status, and use of Delete My Data. Events can wait on your phone while you’re offline.</p>
+
+  <h2>Approximate location</h2>
+  <p>PostHog receives your IP address and uses it to estimate your location, such as your city, region and country. The estimate can be wrong. Ensō doesn’t request location permission or use GPS.</p>
+
+  <p>The estimate can include a postal code and coordinates for the general area.</p>
+
+  <h2>Turning analytics off</h2>
+  <p>Go to Menu → Your Data and turn off Anonymous Analytics. Ensō records the switch being turned off before it stops collecting new usage events. Earlier events may still be sent from the queue. Turning analytics off doesn’t erase past events or stop purchase checks or app updates.</p>
 
   <h2>Purchases</h2>
-  <p>Ensō is a paid app. Subscriptions and the one-time purchase are handled entirely by <strong>Apple's App Store</strong>, with <strong>RevenueCat</strong> acting on our behalf to check whether a purchase is active.</p>
-  <ul>
-    <li><strong>We never see or store your payment details.</strong> Card numbers, billing addresses and Apple ID credentials go to Apple and never reach us or RevenueCat.</li>
-    <li>To recognise your purchase across reinstalls, RevenueCat receives a <strong>randomly generated anonymous identifier</strong> and the receipt Apple issues. That identifier is not your name, email, or Apple ID, and it is not linked to your meditation data.</li>
-    <li>Your session history, streaks and forest are never sent to RevenueCat or to Apple. Purchase state and meditation data are kept entirely separate.</li>
-    <li>To manage or cancel a subscription, use <strong>Settings → your Apple Account → Subscriptions</strong> on your device. We cannot see or change your subscription from our side.</li>
-  </ul>
+  <p>Apple handles payments through the App Store (StoreKit). RevenueCat uses a separate random user ID and Apple transaction details, including purchase history and subscription status, to check and restore access. Ensō doesn’t receive your card details. Manage subscriptions in iPhone Settings → your Apple Account → Subscriptions.</p>
+
+  <h2>App updates</h2>
+  <p>Ensō contacts Expo to check for and download app updates. Like other online services, Expo receives your IP address and information about the app version needed to deliver the right update.</p>
 
   <h2>Notifications</h2>
-  <p>If you allow notifications, the app schedules <strong>one local notification per meditation session</strong>, so the completion chime can reach you if your phone is locked when the session ends. It fires from your device — nothing is sent to any server. There are no marketing, reminder, or push notifications of any kind. If you decline notification permission, sessions still work; the chime is simply foreground-only, and the app will never re-ask or nag.</p>
+  <p>With notification permission, your phone can play the completion chime while locked. If you start a 14-day trial during setup, Ensō can also schedule reminders for days 7, 12 and 13. These notifications are local. You can turn them off in iPhone Settings → Notifications → Ensō.</p>
+
+  <h2>Apple Health</h2>
+  <p>With your permission, Ensō saves the start time and duration of completed sessions as Mindful Minutes in Apple Health. Ensō only writes these entries and never reads your health data. You can decline and still meditate. Review or delete entries in the Health app.</p>
+
+  <h2>Deleting your data</h2>
+  <p>Menu → Your Data → Delete My Data clears your local session history, forest and display name, resets preferences and keeps any analytics opt-out. It also resets the app’s analytics ID. Neither this action nor deleting the app erases events already sent, purchase records or Apple Health entries, or cancels a subscription.</p>
 
   <h2>Android waitlist (website only)</h2>
   <p>Ensō is not on Android yet. If you join the waitlist on our website, you enter your email address in a Google Form, and Google processes it on our behalf. We use that email only to tell you once when Android is ready, and we don't sell it or share it with anyone else. The app itself never asks for your email. To have your address removed, write to <a href="mailto:support@windchimesapp.com">support@windchimesapp.com</a>.</p>
 
-  <h2>Apple Health</h2>
-  <p>If you allow it, Ensō writes each completed meditation session to Apple Health as <strong>Mindful Minutes</strong> — the start time and duration of the sit, and nothing more.</p>
-  <ul>
-    <li><strong>Ensō only writes to Apple Health; it never reads from it.</strong> The app asks for permission to save Mindful Minutes and nothing else. It cannot see your steps, heart rate, or any other health or fitness data, and it never asks to.</li>
-    <li>This is <strong>optional</strong>. If you decline the Apple Health permission, every part of the app still works and nothing is written. You can review or delete what Ensō has written anytime in the Health app under <strong>Browse → Mindfulness</strong>.</li>
-    <li>What Ensō writes is stored by <strong>Apple</strong> in your device's Health app, under your control and Apple's privacy terms. It never reaches us — Ensō has no server — and we never see it.</li>
-    <li>Health data is never used for advertising, never sold, and never shared.</li>
-  </ul>
-
   <h2>Website analytics (windchimesapp.com only)</h2>
-  <p>This website uses Google Analytics to count visits and clicks on our download links: which pages are opened, whether the visitor is on an iPhone, an Android phone or a computer, roughly where in the world they are (country and region, estimated by Google from the connection), and when. Google Analytics does not log or store full IP addresses.</p>
+  <p>This website uses Google Analytics to count visits and clicks on our download links, including the campaign code in a download link. This tells us which pages are opened, whether the visitor is on an iPhone, an Android phone or a computer, roughly where in the world they are (country and region, estimated by Google from the connection), and when. Google Analytics may use cookies to distinguish visits. The in-app analytics switch applies only to the app.</p>
   <ul>
     <li>Advertising features are off: Google signals and ad personalization are disabled, and nothing from this site is used for ads.</li>
     <li>In the European Economic Area, the UK and Switzerland we ask Google not to set analytics cookies. Google may still receive basic, cookie-free signals from the page.</li>
-    <li>If your browser sends Do Not Track or Global Privacy Control, the analytics script is not run at all.</li>
+    <li>If your browser sends Do Not Track or Global Privacy Control, we skip loading Google Analytics.</li>
     <li>This applies to the website only. The Ensō app does not use Google Analytics.</li>
   </ul>
 
-  <h2>What we don't collect</h2>
-  <p>The app itself collects no email, phone number, contacts, photos, microphone audio, advertising identifier, or any other personal information. <strong>Ensō does not read any health or fitness data</strong> — the only health information involved is the Mindful Minutes it writes to Apple Health with your permission, described above. <strong>No GPS or device location</strong> — the app never requests location permission, and the only location data that exists is the rough estimate our analytics provider derives from your IP address, described above. The optional display name stays on your device and is never collected by us. We never receive your payment details. The app requests no permissions except the optional notification and Apple Health permissions described above.</p>
+  <h2>Support</h2>
+  <p>If you email us, we receive your address and the details you choose to share so we can respond. Please leave out sensitive information such as payment details.</p>
 
   <h2>Children</h2>
-  <p>Ensō does not knowingly collect personal information from anyone, including children. All meditation data stays on the device.</p>
+  <p>If you believe a child has shared personal information with us, please contact us so we can review and address it.</p>
 
   <h2>Changes to this policy</h2>
-  <p>If this policy changes (for example, if a future version adds accounts or sync), the updated policy will be available at this same location and inside the app under <strong>Menu → Privacy Policy</strong>, with the "last updated" date revised.</p>
+  <p>We publish changes here with a new date. A summary is available in the app under Menu → Privacy Policy.</p>
 
   <h2>Contact</h2>
-  <p>Questions about privacy: <a href="mailto:support@windchimesapp.com">support@windchimesapp.com</a></p>
+  <p>For privacy questions or deletion requests, email <a href="mailto:support@windchimesapp.com">support@windchimesapp.com</a>.</p>
 
   <footer>
     <a href="/">Home</a><span class="sep">·</span>
